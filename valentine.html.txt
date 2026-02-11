@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Valentine Skiler 💖</title>
+
+<style>
+body {
+  margin:0;
+  height:100vh;
+  background:linear-gradient(#ff9ecb,#ff4d88);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+  font-family:Georgia;
+}
+
+.envelope {
+  width:320px;
+  height:210px;
+  background:#ffd6e8;
+  position:relative;
+  cursor:pointer;
+  box-shadow:0 15px 30px rgba(0,0,0,0.3);
+}
+
+.envelope::before {
+  content:"";
+  position:absolute;
+  border-left:160px solid transparent;
+  border-right:160px solid transparent;
+  border-top:105px solid #ff8fb8;
+  top:0;
+  left:0;
+}
+
+.front {
+  position:absolute;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  color:#b30059;
+  text-align:center;
+  font-size:22px;
+}
+
+.card {
+  position:absolute;
+  width:300px;
+  height:200px;
+  background:white;
+  top:10px;
+  left:10px;
+  padding:15px;
+  text-align:center;
+  opacity:0;
+  transform:translateY(40px);
+  transition:0.8s;
+}
+
+.card img {
+  width:120px;
+  margin-top:10px;
+}
+
+.love {
+  margin-top:10px;
+  color:#ff4d88;
+  opacity:0;
+  transition:1.5s;
+}
+
+.open .card {
+  opacity:1;
+  transform:translateY(-70px);
+}
+
+.open .front {
+  opacity:0;
+}
+
+.open .love {
+  opacity:1;
+}
+
+.heart {
+  position:absolute;
+  bottom:-20px;
+  animation:floatUp 6s linear infinite;
+}
+
+@keyframes floatUp {
+  from {transform:translateY(0);}
+  to {transform:translateY(-110vh);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- Hidden YouTube audio -->
+<iframe id="music" width="0" height="0"
+src="https://www.youtube.com/embed/0kYUrLVQOfM?enablejsapi=1"
+frameborder="0"
+allow="autoplay">
+</iframe>
+
+<div class="envelope" onclick="openEnvelope()">
+  <div class="front">
+    Happy Valentine<br>Skiler 💕
+    <div>🔒 Tap to unlock</div>
+  </div>
+
+  <div class="card">
+    <h3>Click the QR Code<br>for a warm surprise 💖</h3>
+    <img src="qr.png">
+    <div class="love">
+      Roses are red, violets are blue.<br>
+      Can be a thousand pretty girls in the world,<br>
+      yet I’ll still choose you 🙃
+    </div>
+  </div>
+</div>
+
+<script>
+function openEnvelope(){
+  document.querySelector('.envelope').classList.add('open');
+  document.getElementById("music").src += "&autoplay=1";
+}
+
+setInterval(()=>{
+  const h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="💗";
+  h.style.left=Math.random()*100+"vw";
+  h.style.fontSize=(15+Math.random()*20)+"px";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),6000);
+},400);
+</script>
+
+</body>
+</html>
